@@ -37,5 +37,21 @@ const run = parseInt(process.env.GITHUB_RUN_NUMBER || '1', 10);
 const bg = 'android/app/build.gradle';
 let g = fs.readFileSync(bg, 'utf8');
 g = g.replace(/versionCode \d+/, 'versionCode ' + run).replace(/versionName "[^"]*"/, `versionName "1.0.${run}"`);
+// 4) Állandó aláíró kulcs (ci/debug.keystore) – így minden új APK felülírja a régit, nem kell törölni
+if (!g.includes('SZELVENY_SIGNING')) g += `
+
+// SZELVENY_SIGNING
+android {
+    signingConfigs {
+        debug {
+            storeFile rootProject.file('../ci/debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+    buildTypes { debug { signingConfig signingConfigs.debug } }
+}
+`;
 fs.writeFileSync(bg, g);
 console.log('Android projekt testreszabva, verzió 1.0.' + run);
