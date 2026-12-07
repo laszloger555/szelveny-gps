@@ -22,9 +22,30 @@ de az appban a Menü → „XML betöltése…” gombbal bármelyik másikat be
 Minden további módosítás (pl. új `www/index.html`) feltöltése után magától új APK készül, és a telepítés
 felülírja a régit (a betöltött XML megmarad).
 
+## 3D modellek (IFC)
+A `www/models/` mappában vannak az IFC-ből átalakított, tömörített modellek (`.szm`):
+M100 pálya (Civil 3D, rétegenként, NIF tételkódokkal), B1, B2, B4, B5 híd és B3 műtárgy (Revit).
+Az eredeti kb. 660 MB IFC-ből 11 MB lett. A pályamodell geometriája változatlan, a hidaké 2 cm-es rácsra van egyszerűsítve.
+A modellek EOV-ban és Balti magasságban vannak, így pontosan illeszkednek a szelvényezéshez.
+
+- **3D gomb**: 3D nézet. A tű a GPS-pozíciód a modell felületén. A kártyán az „Alattad” sor mutatja, melyik elem van alattad,
+  és mekkora ott a tervezett szint.
+- Kezelés: egy ujjal forgatás, két ujjal nagyítás, mozgatás és döntés. Egy koppintás egy elemre megnyitja az adatlapot
+  (tételkód, mennyiség, réteg, szelvény), dupla koppintás ráközelít.
+- **Rétegek**: modellek és rétegek ki- és bekapcsolása. Ami ki van kapcsolva, azt a telefonnak nem kell kirajzolnia.
+- A térképen szaggatott vonal jelzi a modellek körvonalát. Koppintásra megnyílik a modell 3D-ben.
+
+### Új vagy frissített IFC
+```
+python3 tools/convert.py UJ.ifc www/models/UJ.szm --cell 0.02 --name "B6 híd"
+```
+(Python 3 + numpy kell hozzá. A `--cell 0.001` azt jelenti, hogy nincs egyszerűsítés, ez a pályamodellekhez való.)
+A parancs a `www/models/index.json` fájlt is frissíti. Egy `.szm` fájlt az appban is meg lehet nyitni: Rétegek → „Modell betöltése (.szm)…”.
+
 ## Tudnivalók
 - GPS: a telefon saját vevője, tipikusan 3–5 m pontosság. EOV átszámítás: HD72 7 paraméteres, kb. 1 m.
-- Adatok és a program net nélkül is mennek; a térkép háttérképeihez (utcatérkép/műhold) net kell.
+- Az adatok, a 3D modellek és maga a program net nélkül is működnek, csak a térkép háttérképeihez és a forgalmi adatokhoz kell net.
+- A 3D nézethez WebGL2 kell. Ezt 2018 utáni Android-telefonok szinte mind tudják.
 - A képernyő ébren marad, amíg az app előtérben van.
 - Teszt mód: GPS helyett a térképre koppintva adhatsz meg pozíciót.
 - Az aláíró kulcs (`ci/debug.keystore`) csak saját/csapaton belüli telepítésre való, Play Áruházba nem.
