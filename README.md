@@ -44,23 +44,8 @@ A parancs a `www/models/index.json` fájlt is frissíti. Egy `.szm` fájlt az ap
 
 ## Tudnivalók
 - GPS: a telefon saját vevője, tipikusan 3–5 m pontosság. EOV átszámítás: HD72 7 paraméteres, kb. 1 m.
-- Az adatok, a 3D modellek és maga a program net nélkül is működnek, csak a térkép háttérképeihez és a forgalmi adatokhoz kell net.
+- Az adatok, a 3D modellek és maga a program net nélkül is működnek, csak a térkép háttérképeihez kell net.
 - A 3D nézethez WebGL2 kell. Ezt 2018 utáni Android-telefonok szinte mind tudják.
 - A képernyő ébren marad, amíg az app előtérben van.
 - Teszt mód: GPS helyett a térképre koppintva adhatsz meg pozíciót.
 - Az aláíró kulcs (`ci/debug.keystore`) csak saját/csapaton belüli telepítésre való, Play Áruházba nem.
-
-## Forgalom a közelben (10 / 20 / 30 km)
-Az alsó **Forgalom** gombbal a pozíciód (vagy Teszt módban a kijelölt pont) körüli járművek jelennek meg élőben,
-szaggatott körrel jelölt 10 / 20 / 30 km-es sugárban. Koppints egy járműre a részletekért
-(távolság, sebesség, irány, repülőnél magasság), vagy az alsó számlálóra a távolság szerinti listáért.
-
-| Típus | Forrás | Kulcs |
-|---|---|---|
-| Repülő | ADS-B: adsb.lol → airplanes.live → OpenSky | nem kell |
-| Vonat, Volán busz | MÁV-csoport EMMA élő járműpozíciók | nem kell |
-| Budapesti busz, troli, villamos, metró, HÉV, hajó | BKK FUTÁR | ingyenes, opendata.bkk.hu |
-| Hajó (Duna, Balaton) | AIS – aisstream.io | ingyenes, aisstream.io |
-
-A kulcsokat a Menü → „Forgalom a közelben” részben lehet megadni; ott látszik az egyes források állapota is.
-A lekérések az app natív HTTP-jén mennek (`CapacitorHttp`), így a böngészős CORS-korlát nem akadályozza őket.
