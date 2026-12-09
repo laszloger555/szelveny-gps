@@ -24,7 +24,9 @@ felülírja a régit (a betöltött XML megmarad).
 
 ## 3D modellek (IFC)
 A `www/models/` mappában vannak az IFC-ből átalakított, tömörített modellek (`.szm`):
-M100 pálya (Civil 3D, rétegenként, NIF tételkódokkal), B1, B2, B4, B5 híd és B3 műtárgy (Revit).
+M100 pálya (Civil 3D, rétegenként, NIF tételkódokkal), B1, B2, B4, B5 híd és B3 műtárgy (Revit), valamint az
+M1 27+200–31+800 (Colas) közelítő felületmodellje (terv földmű-felszín, F100A50 alja, IFC védőréteg teteje, repülés 2026.12.02–03;
+alapból csak a terv földmű-felszín látszik, a többi a Rétegek menüben kapcsolható be).
 Az eredeti kb. 660 MB IFC-ből 11 MB lett. A pályamodell geometriája változatlan, a hidaké 2 cm-es rácsra van egyszerűsítve.
 A modellek EOV-ban és Balti magasságban vannak, így pontosan illeszkednek a szelvényezéshez.
 

@@ -94,7 +94,7 @@ void main(){
     const C = new Uint8Array(H.nv * 4), ID = new Uint32Array(H.nv);
     H.els.forEach((e, ei) => { for (let v = e.vs; v < e.vs + e.vk; v++) { C[4 * v] = e.col[0]; C[4 * v + 1] = e.col[1]; C[4 * v + 2] = e.col[2]; C[4 * v + 3] = 255; ID[v] = (mi << 16) | ei; } });
     const g = upload(P, C, ID, IDX);
-    const m = Object.assign(g, { key, H, P, IDX, on: true, catOn: H.cats.map(() => true), mi });
+    const m = Object.assign(g, { key, H, P, IDX, on: true, catOn: H.cats.map(c => !c.off), mi });
     models.push(m); dirty = true;
     return m;
   }
